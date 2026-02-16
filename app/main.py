@@ -3,9 +3,8 @@ from app.core.logging import configure_logging
 from app.services.selenium.driver_factory import ChromeDriverFactory
 from app.services.selenium.session_manager import SeleniumSessionManager
 from app.api.v1.endpoints.health import router as health_router
-from app.api.v1.endpoints.execution import router as execution_router
-from app.api.v1.endpoints.catalog import router as catalog_router
-from app.api.v1.endpoints.selection import router as selection_router
+from app.api.v1.endpoints.testcases import router as testcases_router
+from app.api.v1.endpoints.execute_from_cases import router as execute_from_cases_router
 
 configure_logging()
 
@@ -20,15 +19,11 @@ app.include_router(
     router=health_router,
 )
 app.include_router(
-    router=execution_router, 
+    testcases_router,
     prefix="/api/v1"
 )
 app.include_router(
-    catalog_router,
-    prefix="/api/v1"
-)
-app.include_router(
-    selection_router,
+    execute_from_cases_router,
     prefix="/api/v1"
 )
 @app.get("/")

@@ -120,6 +120,17 @@ class TestRunner:
         if step.action == ActionType.TAKE_SCREENSHOT:
             primitives.take_screenshot(name=f"STEP_{artifact_name}")
             return
+        
+        if step.action == ActionType.ASSERT_ELEMENT_TEXT_BY_CSS:
+            self._require(step.selector, "selector (css) required for assert_element_text_by_css")
+            self._require(step.text, "text required for assert_element_text_by_css (expected text)")
+            primitives.assert_element_text_by_css(step.selector, expected_text=step.text, timeout=t)
+            return
+        
+        if step.action == ActionType.CLICK_IF_PRESENT_BY_ID:
+            self._require(step.selector, "selector required for click_if_present_by_id")
+            primitives.click_if_present_by_id(step.selector, t)
+            return
 
         # click
         if step.action == ActionType.CLICK_BY_ID:

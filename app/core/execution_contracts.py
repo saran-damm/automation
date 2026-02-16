@@ -45,3 +45,5 @@ class ActionType(str, Enum):
     # misc
     TAKE_SCREENSHOT = "take_screenshot"
     REFRESH_PAGE = "refresh_page"
+    ASSERT_ELEMENT_TEXT_BY_CSS = "assert_element_text_by_css"
+    CLICK_IF_PRESENT_BY_ID = "click_if_present_by_id"

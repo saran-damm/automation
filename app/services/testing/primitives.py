@@ -54,9 +54,19 @@ class SeleniumPrimitives:
 
     def click_by_id(self, element_id: str, timeout: int) -> None:
         logger.info("Click by id", element_id=element_id)
-        WebDriverWait(self._driver, timeout).until(
-            EC.element_to_be_clickable((By.ID, element_id))
-        ).click()
+
+        try:
+            element = WebDriverWait(self._driver, timeout).until(
+                EC.element_to_be_clickable((By.ID, element_id))
+            )
+
+            # Scroll into view (important in headless)
+            self._driver.execute_script("arguments[0].scrollIntoView(true);", element)
+
+            element.click()
+
+        except TimeoutException as exc:
+            raise AssertionError(f"Element not clickable: {element_id}") from exc
 
     def click_by_css(self, css: str, timeout: int) -> None:
         logger.info("Click by css", css=css)
@@ -143,3 +153,28 @@ class SeleniumPrimitives:
     def wait_for_element_by_css(self, css: str, timeout: int) -> None:
         logger.info("Wait for element by css", css=css)
         self._wait_css(css, timeout)
+
+    def assert_element_text_by_css(self, css: str, expected_text: str, timeout: int) -> None:
+        logger.info("Assert element text by css", css=css, expected_text=expected_text)
+        try:
+            WebDriverWait(self._driver, timeout).until(
+                EC.text_to_be_present_in_element((By.CSS_SELECTOR, css), expected_text)
+            )
+        except TimeoutException as exc:
+            try:
+                actual = self._driver.find_element(By.CSS_SELECTOR, css).text
+            except Exception:
+                actual = "<unavailable>"
+            raise AssertionError(
+                f"Expected element '{css}' to contain text '{expected_text}', actual='{actual}'"
+            ) from exc
+        
+    def click_if_present_by_id(self, element_id: str, timeout: int) -> None:
+        try:
+            element = WebDriverWait(self._driver, timeout).until(
+                EC.presence_of_element_located((By.ID, element_id))
+            )
+            element.click()
+        except TimeoutException:
+            # Element not present → fine → clean state already
+            return

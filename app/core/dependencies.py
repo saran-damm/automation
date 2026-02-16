@@ -1,16 +1,17 @@
 from app.services.selenium.driver_factory import ChromeDriverFactory
 from app.services.selenium.session_manager import SeleniumSessionManager
-from app.services.testing.catalog_store import InMemoryCatalogStore
+from app.services.testing.testcase_store import InMemoryTestCaseStore
+
 
 # Singleton-style dependency container
 _driver_factory = ChromeDriverFactory()
 _session_manager = SeleniumSessionManager(_driver_factory)
-_catalog_store = InMemoryCatalogStore()
+_testcase_store = InMemoryTestCaseStore()
 
 
 def get_session_manager() -> SeleniumSessionManager:
     return _session_manager
 
 
-def get_catalog_store() -> InMemoryCatalogStore:
-    return _catalog_store
+def get_testcase_store() -> InMemoryTestCaseStore:
+    return _testcase_store
