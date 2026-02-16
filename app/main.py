@@ -8,7 +8,7 @@ from app.api.v1.endpoints.execute_from_cases import router as execute_from_cases
 
 configure_logging()
 
-app = FastAPI(title="Selenium LLM POC")
+app = FastAPI(title="Automation POC")
 
 driver_factory = ChromeDriverFactory()
 session_manager = SeleniumSessionManager(driver_factory)
